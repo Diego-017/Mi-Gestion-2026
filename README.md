@@ -10,7 +10,7 @@ para registrar ventas, arqueos, cuadraturas y vouchers del POS. Se conecta con
 - `.env` con `APP_TIMEZONE=America/El_Salvador`, `APP_LOCALE=es`
 - `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` (no requiere BD para la demo)
 
-## Ejecutar en local
+## EJECUTAR EN LOCAL
 
 ```bash
 php artisan serve --port=8096
