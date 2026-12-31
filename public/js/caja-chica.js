@@ -1,6 +1,12 @@
 /* ============================================================
    Mi Gestión 2026 · POS
    Caja Chica: filtros, totales, movimientos y acciones rápidas
+
+   Lee los datos demo desde el JSON #datos-caja (CajaChicaController) y
+   persiste los cambios del usuario en localStorage con la clave
+   mg2026_caja_chica_v1. Depende de:
+     - window.posToast          (app.js)
+     - window.CajaChicaTicket   (caja-chica-ticket.js, vista previa/ticket)
    ============================================================ */
 (function () {
     'use strict';
@@ -114,7 +120,12 @@
         }
     }
 
-    /* ---------------- Filtros y datos ---------------- */
+    /* ---------------- Filtros y datos ----------------
+       Toda la pantalla se repinta desde "movimientos" (memoria + localStorage):
+       - pintarKpis: tarjetas de totales (entradas, salidas, balance, por aprobar)
+       - pintarTabla: filas visibles según pestaña, búsqueda, fecha y límite
+       - renderAll: recalcula KPIs y vuelve a pintar la tabla tras cada cambio.
+    */
 
     // Movimientos dentro del alcance de fecha y del switch de equipo (base para los KPI).
     function visiblesBase() {
@@ -243,7 +254,12 @@
         pintarTabla(aplicarFiltro(base));
     }
 
-    /* ---------------- Menú flotante de acciones ---------------- */
+    /* ---------------- Menú flotante de acciones ----------------
+       Opciones por fila (en orden): Ver detalles, Vista Rápida, Imprimir Ticket,
+       separador, Aprobar/Marcar pendiente y Copiar código.
+       El mismo menú se reutiliza para "Aprobar todos" (solo aprobar) y para
+       filas: cada botón lleva data-cc-menu-accion + data-id.
+    */
 
     var menuFlotante = $('#cc-row-menu');
 
@@ -288,6 +304,10 @@
         btn.setAttribute('aria-expanded', 'true');
     }
 
+    /**
+     * Cambia el estado de un movimiento y mantiene coherentes los campos de
+     * aprobación: al aprobar guarda quién y cuándo; al reabrir los limpia.
+     */
     function cambiarEstado(m, estado) {
         m.estado = estado;
         if (estado === 'aprobado') {
@@ -356,7 +376,11 @@
         if (menuFlotante && !menuFlotante.hidden) { cerrarMenu(); }
     }, true);
 
-    /* ---------------- Ver detalles / Vista rápida / Ticket ---------------- */
+    /* ---------------- Ver detalles / Vista rápida / Ticket ----------------
+       - Ver detalles: navega a /caja-chica/movimiento/{id} (página propia).
+       - Vista Rápida: modal #cc-modal-rapida con resumen y accesos directos.
+       - Imprimir Ticket: delega en CajaChicaTicket.abrir() (modal + impresión).
+    */
 
     function normalizarMov(m) {
         if (window.CajaChicaTicket && window.CajaChicaTicket.normalizar) {
@@ -532,7 +556,10 @@
         });
     }
 
-    /* ---------------- Acciones de la cabecera ---------------- */
+    /* ---------------- Acciones de la cabecera ----------------
+       Copiar PIN, Ventas (próximamente), Exportar CSV (descarga real según
+       los filtros activos), Finanzas (próximamente) y Aprobar todos.
+    */
 
     var btnPin = $('#cc-copiar-pin');
     if (btnPin) {
@@ -610,7 +637,11 @@
         });
     }
 
-    /* ---------------- Modal de Ingreso / Egreso ---------------- */
+    /* ---------------- Modal de Ingreso / Egreso ----------------
+       Valida categoría, monto (> 0) y descripción; el monto se firma según el
+       tipo (entrada positivo / salida negativo) para que los KPIs cuadren.
+       El nuevo movimiento queda "pendiente" y se guarda en localStorage.
+    */
 
     var modalMov = $('#cc-modal-mov');
     var formMov = $('#cc-form-mov');
