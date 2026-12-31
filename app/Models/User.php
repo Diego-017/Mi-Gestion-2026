@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/**
+ * Modelo de usuario del POS (tabla users).
+ *
+ * Aún no se usa para autenticar: las pantallas demo toman el usuario y el rol
+ * desde los controladores. Cuando se conecte la API/BD real, aquí vivirán los
+ * campos del cajero (sucursal, rol, caja asignada) y los tokens de Sanctum.
+ */
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
