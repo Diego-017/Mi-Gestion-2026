@@ -57,4 +57,4 @@ Los movimientos nuevos (pendientes) guardan además `forma_pago` (Efectivo / Tra
 - `resources/views/caja-chica/` — `index`, `form` (ingreso/egreso a pantalla completa), `detalle` y `_ticket` (ticket compartido)
 - `public/js/app.js` — interacción general; `caja-chica.js` (listado), `caja-chica-form.js` (ingreso/egreso), `caja-chica-detalle.js`, `caja-chica-ticket.js`
 - `public/css/app.css` — estilos (prefijos `msg-`, `mfs-`, `cc-`, `cc-mov-*`, `cc-tpl`, `cd-`)
-- `resources/views/partials/icons.blade.php` — iconos SVG (`#i-...`).
+- `resources/views/partials/icons.blade.php` — iconos SVG (`#i-...`)
