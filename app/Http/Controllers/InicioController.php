@@ -102,6 +102,10 @@ class InicioController extends Controller
         ]);
     }
 
+    /**
+     * Acciones rápidas del inicio (6 tarjetas).
+     * "atajo" muestra la tecla (F3, F6) y "clave" identifica la acción en app.js.
+     */
     private function accionesDemo(): array
     {
         return [
@@ -156,6 +160,10 @@ class InicioController extends Controller
         ];
     }
 
+    /**
+     * Tareas del turno: "lista" marca las completadas y alimenta el contador
+     * de pendientes y la barra de progreso del inicio.
+     */
     private function tareasDemo(): array
     {
         return [
@@ -232,6 +240,10 @@ class InicioController extends Controller
         ];
     }
 
+    /**
+     * Saldos de recargas por operador: "sistema" es lo que reporta el POS
+     * y "real" lo anotado en cada teléfono (la diferencia se muestra como aviso).
+     */
     private function recargasDemo(): array
     {
         return [
@@ -256,6 +268,9 @@ class InicioController extends Controller
         ];
     }
 
+    /**
+     * Notificaciones del popover de la campana (se marcan leídas en el cliente).
+     */
     public function notificacionesDemo(): array
     {
         return [

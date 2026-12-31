@@ -34,6 +34,10 @@ class CajaChicaController extends Controller
 
     /**
      * Datos compartidos por el layout del POS (topbar, drawer, mensajes, caja).
+     *
+     * Reutiliza los datos demo de InicioController (mensajes, activos, masivo)
+     * para que la topbar y el drawer se comporten igual en todas las pantallas.
+     * La caja simula la Caja Principal #01 abierta con su PIN y efectivo esperado.
      */
     private function datosBase(): array
     {
@@ -77,6 +81,11 @@ class CajaChicaController extends Controller
 
     /**
      * Botones de "Acciones rápidas" de Caja Chica.
+     *
+     * Claves usadas por el JS (public/js/caja-chica.js):
+     *  - ingreso / egreso: abren el modal de nuevo movimiento.
+     *  - facturas: muestra un badge pendiente ("4").
+     *  - cualquier otra con "proximamente": muestra el toast de módulo en camino.
      */
     private function accionesDemo(): array
     {
@@ -95,6 +104,12 @@ class CajaChicaController extends Controller
 
     /**
      * Movimientos de ejemplo de Caja Chica (coinciden con los totales de las tarjetas).
+     *
+     * Campos que consume la vista de detalle, la vista rápida y el ticket:
+     * monto con signo (negativo = salida), comprobante, credito_fiscal, adjunto,
+     * observaciones, sucursal, empleado, proveedor, aprobado_por, creado_el y
+     * aprobado_el. Los registros creados en el navegador se guardan con esta
+     * misma forma en localStorage (clave mg2026_caja_chica_v1).
      */
     private function movimientosDemo(): array
     {
