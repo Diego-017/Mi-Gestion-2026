@@ -47,16 +47,6 @@ Ya **no es un modal emergente**: los botones **Ingreso** y **Egreso** de Caja Ch
 
 Los movimientos nuevos (pendientes) guardan además `forma_pago` (Efectivo / Transferencia), `proveedor`, `empleado`, `adjunto` y `observaciones`, visibles en el detalle y en el ticket.
 
-## Datos de ejemplo
-
-Mientras no exista backend real, los datos viven en `InicioController` y
-`CajaChicaController`. Los cambios del usuario (movimientos nuevos, aprobaciones,
-notas y chats) se guardan en `localStorage`:
-
-- `mg2026_caja_chica_v1` — movimientos de Caja Chica (incluye los campos del formulario: `forma_pago`, `proveedor`, `empleado`, `adjunto`, `observaciones`)
-- `mg2026_notas_v1` — notas del turno
-- `mg2026_chats_v2` — conversaciones y respuestas
-- `mg2026_avisos_v1` — preferencia de avisos
 
 ## Estructura relevante
 
