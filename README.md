@@ -34,7 +34,7 @@ Modal `#cc-modal-mov` (cabecera verde para ingreso, roja para egreso) con:
 
 - **Plantillas rápidas** de ingreso: Apertura $100, Sencillo $20, Fondo extra $50, Reintegro empleado y Devolución proveedor.
 - **Monto** con chips +$5 / +$10 / +$20 / +$50 / +$100 / +$200 ("Contar billetes").
-- **Categoría** con texto de ayuda (24 categorías de ingreso, 10 de egreso, definidas en `CATEGORIAS` de `public/js/caja-chica.js`).
+- **Categoría** con texto de ayuda (24 categorías de ingreso y 46 de egreso, definidas en `CATEGORIAS` de `public/js/caja-chica.js`; las de egreso incluyen Agua, Alquiler, Servicios, Impuestos, RapiBAC, Créditos, Salarios, Vouchers, etc.).
 - **Forma de ingreso** (Efectivo / Transferencia), caja destino, N° comprobante (Autogenerar / manual / Sin comprobante), fecha, descripción y observaciones.
 - **Switches** Devolución de Proveedor (F4) y Reintegro / Vale de Empleado (F8) con selector de proveedor/empleado.
 - **Foto / comprobante** por clic (Examinar) o pegando una captura con Ctrl+V.
