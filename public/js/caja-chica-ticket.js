@@ -176,7 +176,13 @@
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !modal.hidden) { cerrar(); }
+            if (e.key === 'Escape' && !modal.hidden) {
+                // El ticket consume el Escape: evita que la página que lo abrió
+                // (p. ej. el formulario de Ingreso/Egreso) también reaccione.
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                cerrar();
+            }
         });
 
         window.addEventListener('afterprint', function () {

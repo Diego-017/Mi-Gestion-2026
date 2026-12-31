@@ -19,6 +19,58 @@ class CajaChicaController extends Controller
     }
 
     /**
+     * Formulario a pantalla completa de Nuevo Ingreso / Nuevo Egreso a Caja.
+     *
+     * Sustituye al antiguo modal emergente: el botón Ingreso/Egreso del listado
+     * navega a /caja-chica/ingreso o /caja-chica/egreso y la página se recarga
+     * con el formulario completo (public/js/caja-chica-form.js). Al guardar se
+     * vuelve a Caja Chica (o se recarga el formulario en "Guardar y registrar otro").
+     */
+    public function form(string $tipo = 'entrada')
+    {
+        $tipo = $tipo === 'salida' ? 'salida' : 'entrada';
+
+        return view('caja-chica.form', array_merge($this->datosBase(), [
+            'tipo' => $tipo,
+            'movimientos' => $this->movimientosDemo(),
+            'volver' => route('caja-chica'),
+        ]));
+    }
+
+    /**
+     * Carga rápida y cuadre de Facturas de Proveedor (CxP) desde Caja Chica.
+     */
+    public function facturas()
+    {
+        return view('caja-chica.facturas', array_merge($this->datosBase(), [
+            'movimientos' => $this->movimientosDemo(),
+            'volver' => route('caja-chica'),
+        ]));
+    }
+
+    /**
+     * Registro y liquidación en lote de Subsidios (Gas & Productos).
+     */
+    public function subsidios()
+    {
+        return view('caja-chica.subsidios', array_merge($this->datosBase(), [
+            'movimientos' => $this->movimientosDemo(),
+            'volver' => route('caja-chica'),
+        ]));
+    }
+
+    /**
+     * Control diario, consultas y configuración de Vouchers POS.
+     */
+    public function vouchers()
+    {
+        return view('caja-chica.vouchers', array_merge($this->datosBase(), [
+            'volver' => route('caja-chica'),
+            'ventasTarjetaPos' => 75.00,
+        ]));
+    }
+
+    /**
      * Detalle de una transacción de Caja Chica ("Ver detalles").
      *
      * El movimiento se resuelve en el cliente desde localStorage (para incluir
@@ -83,18 +135,18 @@ class CajaChicaController extends Controller
      * Botones de "Acciones rápidas" de Caja Chica.
      *
      * Claves usadas por el JS (public/js/caja-chica.js):
-     *  - ingreso / egreso: abren el modal de nuevo movimiento.
+     *  - ingreso / egreso: navegan al formulario a pantalla completa (url).
      *  - facturas: muestra un badge pendiente ("4").
      *  - cualquier otra con "proximamente": muestra el toast de módulo en camino.
      */
     private function accionesDemo(): array
     {
         return [
-            ['clave' => 'ingreso', 'titulo' => 'Ingreso', 'subtitulo' => 'Entrada', 'icono' => 'entrada-circulo', 'tono' => 'verde'],
-            ['clave' => 'egreso', 'titulo' => 'Egreso', 'subtitulo' => 'Salida', 'icono' => 'salida-circulo', 'tono' => 'rojo'],
-            ['clave' => 'facturas', 'titulo' => 'Facturas prov.', 'subtitulo' => 'Pagar CxP', 'icono' => 'recibo', 'tono' => 'blanco', 'badge' => '4', 'proximamente' => 'Facturas de proveedor'],
-            ['clave' => 'subsidios', 'titulo' => 'Subsidios', 'subtitulo' => 'Cargos', 'icono' => 'monedas', 'tono' => 'navy', 'proximamente' => 'Subsidios'],
-            ['clave' => 'vouchers', 'titulo' => 'Vouchers', 'subtitulo' => 'Mayor', 'icono' => 'voucher', 'tono' => 'amber', 'proximamente' => 'Vouchers'],
+            ['clave' => 'ingreso', 'titulo' => 'Ingreso', 'subtitulo' => 'Entrada', 'icono' => 'entrada-circulo', 'tono' => 'verde', 'url' => route('caja-chica.ingreso')],
+            ['clave' => 'egreso', 'titulo' => 'Egreso', 'subtitulo' => 'Salida', 'icono' => 'salida-circulo', 'tono' => 'rojo', 'url' => route('caja-chica.egreso')],
+            ['clave' => 'facturas', 'titulo' => 'Facturas prov.', 'subtitulo' => 'Pagar CxP', 'icono' => 'recibo', 'tono' => 'blanco', 'badge' => '4', 'url' => route('caja-chica.facturas')],
+            ['clave' => 'subsidios', 'titulo' => 'Subsidios', 'subtitulo' => 'Cargos', 'icono' => 'monedas', 'tono' => 'navy', 'url' => route('caja-chica.subsidios')],
+            ['clave' => 'vouchers', 'titulo' => 'Vouchers', 'subtitulo' => 'Mayor', 'icono' => 'voucher', 'tono' => 'amber', 'url' => route('caja-chica.vouchers')],
             ['clave' => 'importar', 'titulo' => 'Importar', 'subtitulo' => 'CSV / Lista', 'icono' => 'subir', 'tono' => 'cian', 'proximamente' => 'Importar movimientos'],
             ['clave' => 'servicio', 'titulo' => 'Servicio Rápido', 'subtitulo' => 'Otros cobros', 'icono' => 'rayo', 'tono' => 'verde2', 'proximamente' => 'Servicio rápido'],
             ['clave' => 'apertura', 'titulo' => 'Apertura arqueo', 'subtitulo' => 'Contado', 'icono' => 'calculadora', 'tono' => 'morado', 'proximamente' => 'Apertura de arqueo'],

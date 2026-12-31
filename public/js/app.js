@@ -159,8 +159,9 @@
 
     document.addEventListener('keydown', function (e) {
         if (!atajos[e.key]) { return; }
-        // Si hay un modal abierto (p. ej. Caja Chica), sus propios atajos mandan.
-        if (document.querySelector('.modal-backdrop:not([hidden])')) { return; }
+        // Si hay un modal abierto o estamos en el formulario de Caja Chica
+        // (/caja-chica/ingreso o /caja-chica/egreso), sus propios atajos mandan.
+        if (document.querySelector('.modal-backdrop:not([hidden])') || document.querySelector('#cc-form-mov')) { return; }
         e.preventDefault();
         toast(atajos[e.key] + ' (' + e.key + '): próximamente en esta versión.', 'warn');
     });
