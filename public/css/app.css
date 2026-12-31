@@ -1,6 +1,17 @@
 /* ============================================================
    Mi Gestión 2026 · POS
    Hoja de estilos principal (CSS propio, sin frameworks)
+
+   Orden de las secciones:
+     1. Variables (:root), reset, iconos, topbar y drawer (inicio)
+     2. Dashboard de inicio: caja, acciones, tareas, recargas, notas
+     3. Paneles superiores: Mensajes, Activos Hoy, Perfil, Masivo, full screen
+     4. Caja Chica: hero, KPIs, filtros, tabla, menú de acciones, vista rápida,
+        ticket (pantalla + @media print)
+     5. Caja Chica · Detalle de transacción (prefijo cd-*)
+
+   Convenciones: prefijos por módulo (msg-, mfs-, cc-, cd-), iconos SVG con
+   <symbol> + <use href="#i-...">, y variables de color/tamaño de :root.
    ============================================================ */
 
 :root {
@@ -1350,6 +1361,11 @@ a { color: inherit; text-decoration: none; }
 
 /* ============================================================
    Mensajes, Activos Hoy y Perfil
+   Paneles desplegables de la barra superior:
+     .msg-*     panel de Mensajes (pestañas, lista, switch de avisos)
+     .active-*  popover "Activos Hoy"
+     .profile-* menú de perfil (avatar, estado, rol | sucursal)
+     .chat-*    ventana de conversación flotante
    ============================================================ */
 .msg-wrap,
 .active-wrap,
@@ -1912,7 +1928,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ============================================================
-   Modal de Mensaje Masivo
+   Modal de Mensaje Masivo (#modal-masivo)
+   Filtros Sucursal/Rol, chips de destinatarios seleccionables y textarea.
    ============================================================ */
 .modal-masivo {
     max-width: 640px;
@@ -2123,6 +2140,9 @@ a { color: inherit; text-decoration: none; }
 
 /* ============================================================
    Avisos bloqueados y Mensajes en pantalla amplia (full screen)
+   #msg-fullscreen es un overlay fijo bajo la topbar (z-index 40) con
+   columna de lista a la izquierda y chat/estado vacío a la derecha.
+   En móvil se muestra una columna u otra según .is-chat-open.
    ============================================================ */
 .msg-bloqueo {
     margin-top: 6px !important;
@@ -2479,7 +2499,15 @@ body.mfs-open { overflow: hidden; }
 }
 
 /* ============================================================
-   Caja Chica
+   Caja Chica (/caja-chica)
+   Todo el módulo usa el prefijo cc-*:
+     cc-hero / cc-pin / cc-open    cabecera azul con PIN y estado
+     cc-kpi-*                      tarjetas de totales
+     cc-accion*                    acciones rápidas (9 botones)
+     cc-filtros / cc-tab*          filtros por fecha y pestañas
+     cc-moves / cc-tabla*          tabla "Mis Movimientos"
+     cc-row-menu                   menú flotante de Acciones por fila
+     cc-modal*                     modal de Ingreso / Egreso y Vista Rápida
    ============================================================ */
 .cc-page {
     display: flex;
@@ -3471,7 +3499,14 @@ body.mfs-open { overflow: hidden; }
 }
 
 /* ============================================================
-   Caja Chica · Detalle de transacción
+   Caja Chica · Detalle de transacción (prefijo cd-*)
+   Página /caja-chica/movimiento/{id}:
+     cd-topbar / cd-titlebar        migas, título, acciones (ticket, estado)
+     cd-summary                     card de resumen (monto, fecha, estado...)
+     cd-grid / cd-card              Información General, Adjuntos,
+                                    Participantes y Datos del Sistema
+     cd-rows / cd-field             pares etiqueta-valor
+     cd-empty                       estado "Movimiento no encontrado"
    ============================================================ */
 .cd-page { display: flex; flex-direction: column; gap: 12px; }
 
