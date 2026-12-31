@@ -1,10 +1,24 @@
 /* ============================================================
    Mi Gestión 2026 · POS
    Caja Chica: ticket imprimible y utilidades compartidas
+
+   Se carga en Caja Chica y en el detalle de una transacción. Expone:
+     window.CajaChicaTicket = {
+         abrir(movimiento), cerrar(), normalizar(movimiento),
+         utils: { esc, money, fechaCorta, fechaHora, ahoraTexto }
+     }
+
+   Flujo del ticket:
+     1. abrir(mov) normaliza el movimiento y pinta el HTML en #cc-ticket-preview.
+     2. Se copia el mismo HTML a #cc-print-root (fuera del modal).
+     3. Al imprimir se agrega body.cc-printing-ticket; el CSS @media print
+        oculta todo excepto #cc-print-root y usa formato de ticket de 80 mm.
+     4. afterprint (o Escape/backdrop/botón cerrar) limpia la clase.
    ============================================================ */
 (function () {
     'use strict';
 
+    /* Escapa texto antes de inyectarlo como HTML (evita romper el ticket). */
     function esc(txt) {
         return String(txt == null ? '' : txt)
             .replace(/&/g, '&amp;')
@@ -78,6 +92,10 @@
         };
     }
 
+    /**
+     * Arma el HTML del ticket (misma estructura para la vista previa en pantalla
+     * y para la impresión). El monto siempre se muestra con signo + / -.
+     */
     function ticketHtml(n) {
         var esEntrada = n.tipo === 'entrada';
         var signo = esEntrada ? '+' : '-';
@@ -115,11 +133,13 @@
             '</div>';
     }
 
+    /* Referencias al modal de ticket y al contenedor de impresión. */
     var modal = document.getElementById('cc-modal-ticket');
     var preview = document.getElementById('cc-ticket-preview');
     var printRoot = document.getElementById('cc-print-root');
-    var actual = null;
+    var actual = null; // último movimiento normalizado mostrado en el ticket
 
+    /** Abre la vista previa del ticket para el movimiento indicado. */
     function abrir(mov) {
         if (!modal) { return; }
         actual = normalizar(mov);
@@ -130,12 +150,14 @@
         document.body.classList.remove('cc-printing-ticket');
     }
 
+    /** Cierra el modal y quita el modo de impresión si había quedado activo. */
     function cerrar() {
         if (!modal) { return; }
         modal.hidden = true;
         document.body.classList.remove('cc-printing-ticket');
     }
 
+    /** Activa el modo impresión y lanza el diálogo del navegador. */
     function imprimir() {
         if (!actual) { return; }
         document.body.classList.add('cc-printing-ticket');

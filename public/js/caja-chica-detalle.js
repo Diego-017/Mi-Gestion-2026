@@ -1,6 +1,17 @@
 /* ============================================================
    Mi Gestión 2026 · POS
-   Caja Chica: detalle de una transacción
+   Caja Chica: detalle de una transacción ("Ver detalles")
+
+   Página: /caja-chica/movimiento/{id} (vista caja-chica/detalle.blade.php)
+
+   Resolución del movimiento:
+     1. Semilla: movimientos demo del JSON #datos-caja (los pasa el controlador).
+     2. Si existe localStorage (mg2026_caja_chica_v1), esa lista manda, para
+        incluir los movimientos creados/aprobados desde el navegador.
+     3. Se busca por id o por código; si no aparece se muestra #cd-noencontrado.
+
+   Acciones: copiar ID, aprobar / marcar pendiente (persiste en localStorage),
+   imprimir ticket (delega en CajaChicaTicket) y volver a Caja Chica.
    ============================================================ */
 (function () {
     'use strict';
@@ -68,6 +79,10 @@
         return;
     }
 
+    /**
+     * Pinta lo que depende solo del estado/tipo: etiqueta (Entrada/Salida),
+     * chip de estado, botón de aprobar/marcar pendiente y bloque "Aprobado".
+     */
     function pintarEstadoActual() {
         var n = normalizar(actual);
         var aprobado = n.estado === 'aprobado';
@@ -118,6 +133,10 @@
         return n;
     }
 
+    /**
+     * Render completo del detalle: cabecera, card resumen, Información General,
+     * Adjuntos y Comprobantes, Participantes y Datos del Sistema.
+     */
     function pintar() {
         var n = pintarEstadoActual();
         var esEntrada = n.tipo === 'entrada';
@@ -186,6 +205,7 @@
         setTexto('#cd-pago-a', n.pago_a || 'N/A');
     }
 
+    /* Copia al portapapeles con fallback para navegadores/contextos sin Clipboard API. */
     function copiar(texto, mensaje) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(texto).then(function () {
@@ -222,6 +242,9 @@
         });
     }
 
+    /* Aprobar / Marcar pendiente desde el detalle.
+       Guarda en localStorage y repinta; al volver a Caja Chica el estado
+       del movimiento aparece sincronizado en la tabla y en los KPIs. */
     var btnEstado = $('#cd-estado-btn');
     if (btnEstado) {
         btnEstado.addEventListener('click', function () {
