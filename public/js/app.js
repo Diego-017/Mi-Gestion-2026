@@ -1,6 +1,15 @@
 /* ============================================================
    Mi Gestión 2026 · POS
-   Interactividad de la pantalla de inicio (JS sin dependencias)
+   Interactividad general del layout y la pantalla de inicio
+   (JS sin dependencias, se carga en todas las pantallas)
+
+   Bloques principales:
+     - Toasts (window.posToast, usado también por Caja Chica)
+     - Reloj, menú lateral (drawer con acordeones), notificaciones
+     - Atajos de teclado (F2/F3/F4/F6, Ctrl+K) y búsqueda global
+     - Tareas del turno (pestañas, filtros) y notas (localStorage)
+     - Mensajes: panel, pantalla completa, mensaje masivo, chat flotante
+     - Activos Hoy y menú de perfil en la barra superior
    ============================================================ */
 (function () {
     'use strict';
@@ -69,7 +78,9 @@
         });
     });
 
-    /* ---------------- Notificaciones ---------------- */
+    /* ---------------- Notificaciones ----------------
+       Campana de la topbar: al abrir su popover cierra los otros paneles
+       (mensajes, activos, perfil) y al hacer clic fuera se cierra solo. */
     var btnNotif = $('#btn-notificaciones');
     var panelNotif = $('#panel-notificaciones');
     var notifWrap = btnNotif ? btnNotif.closest('.notif-wrap') : null;
@@ -113,7 +124,9 @@
         toast(boton.getAttribute('data-proximamente') + ': próximamente en esta versión.', 'warn');
     });
 
-    /* ---------------- Búsqueda global (Ctrl + K) ---------------- */
+    /* ---------------- Búsqueda global (Ctrl + K) ----------------
+       Enfoca el campo de búsqueda de la topbar; Enter navega a la sección
+       encontrada o muestra un aviso si no hay coincidencias. */
     var formBusqueda = $('#form-busqueda');
     var inputBusqueda = $('#busqueda-global');
 
@@ -196,7 +209,9 @@
         });
     });
 
-    /* ---------------- Notas (persistencia local) ---------------- */
+    /* ---------------- Notas (persistencia local) ----------------
+       Las notas del turno viven en localStorage (mg2026_notas_v1): crear,
+       editar, eliminar, filtrar por prioridad y buscar por texto. */
     var CLAVE_NOTAS = 'mg2026_notas_v1';
     var modalNota = $('#modal-nota');
     var formNota = $('#form-nota');
@@ -522,7 +537,12 @@
         }
     });
 
-    /* ---------------- Datos de conversaciones ---------------- */
+    /* ---------------- Datos de conversaciones ----------------
+       Semilla desde el JSON #datos-mensajes (InicioController) y persistencia
+       en localStorage:
+         - mg2026_chats_v2  : conversaciones y respuestas del chat
+         - mg2026_avisos_v1 : preferencia del switch "Recibir avisos"
+       Al cambiar la forma de los datos hay que subir la versión de la clave. */
     var CLAVE_CHATS = 'mg2026_chats_v2';
     var CLAVE_AVISOS = 'mg2026_avisos_v1';
     var datosMensajesEl = $('#datos-mensajes');
@@ -747,7 +767,10 @@
     pintarSwitchAvisos();
     actualizarBloqueoAvisos();
 
-    /* ---------------- Pantalla amplia de mensajes (full screen) ---------------- */
+    /* ---------------- Pantalla amplia de mensajes (full screen) ----------------
+       Overlay #msg-fullscreen (lista + chat). En móvil alterna entre lista y
+       conversación con la clase is-chat-open y el botón "volver". Se abre
+       desde el botón ampliar del panel de Mensajes o desde el drawer. */
     var msgFullscreen = $('#msg-fullscreen');
     var mfsCerrar = $('#mfs-cerrar');
     var mfsMasivo = $('#mfs-masivo');
@@ -785,7 +808,9 @@
         });
     }
 
-    /* ---------------- Ventana de conversación ---------------- */
+    /* ---------------- Ventana de conversación ----------------
+       Chat flotante reutilizado por el panel de Mensajes, la pantalla completa
+       y "Activos Hoy": pinta mensajes, envía respuestas y guarda en CLAVE_CHATS. */
     var chatVentana = $('#chat-ventana');
     var chatAvatar = $('#chat-avatar');
     var chatNombre = $('#chat-nombre');
