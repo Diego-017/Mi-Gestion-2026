@@ -147,6 +147,7 @@
                             <div><dt>ID Transacción</dt><dd id="cd-id-sys">—</dd></div>
                             <div><dt>Creado el</dt><dd id="cd-creado">—</dd></div>
                             <div><dt>Aprobado el</dt><dd id="cd-aprobado-el">—</dd></div>
+                            <div><dt>Forma de pago</dt><dd id="cd-forma-pago">—</dd></div>
                             <div><dt>Pago a</dt><dd id="cd-pago-a">N/A</dd></div>
                         </dl>
                     </section>

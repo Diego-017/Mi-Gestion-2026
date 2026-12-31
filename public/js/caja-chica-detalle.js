@@ -201,6 +201,7 @@
         setTexto('#cd-empleado', n.empleado || '—');
         setTexto('#cd-proveedor', n.proveedor || '—');
         setTexto('#cd-id-sys', '#' + n.codigo);
+        setTexto('#cd-forma-pago', n.forma_pago || 'Efectivo');
         setTexto('#cd-creado', fechaHora(n.creado_el) || '—');
         setTexto('#cd-pago-a', n.pago_a || 'N/A');
     }
@@ -257,6 +258,7 @@
                 actual.estado = 'aprobado';
                 actual.aprobado_por = actual.aprobado_por || USUARIO_ACTUAL;
                 actual.aprobado_el = ahoraTexto();
+                if (!actual.forma_pago) { actual.forma_pago = 'Efectivo'; }
             }
             guardar();
             pintar();

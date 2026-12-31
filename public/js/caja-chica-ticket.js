@@ -80,6 +80,7 @@
             comprobante: m.comprobante || '',
             adjunto: m.adjunto || null,
             credito_fiscal: m.credito_fiscal || 'No aplica',
+            forma_pago: m.forma_pago || 'Efectivo',
             monto: Number(m.monto) || 0,
             usuario: m.usuario || 'Administrador',
             pago_a: m.pago_a || 'N/A',
@@ -112,6 +113,7 @@
                 '<div class="cc-ticket-row"><span>Folio</span><b>#' + esc(n.codigo) + '</b></div>' +
                 '<div class="cc-ticket-row"><span>Fecha</span><b>' + esc(fechaCorta(n.fecha)) + ' ' + esc(n.hora) + '</b></div>' +
                 '<div class="cc-ticket-row"><span>Tipo</span><b>' + (esEntrada ? 'Entrada' : 'Salida') + '</b></div>' +
+                '<div class="cc-ticket-row"><span>Forma</span><b>' + esc(n.forma_pago) + '</b></div>' +
                 '<div class="cc-ticket-row"><span>Categoría</span><b>' + esc(n.categoria) + '</b></div>' +
                 '<div class="cc-ticket-row"><span>Usuario</span><b>' + esc(n.usuario) + '</b></div>' +
                 '<div class="cc-ticket-row"><span>Comprobante</span><b>' + esc(n.comprobante || 'No registrado') + '</b></div>' +
