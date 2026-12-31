@@ -1,3 +1,9 @@
+{{--
+    Panel de inicio del POS (InicioController@index)
+    Secciones: cabecera con fecha/reloj, caja del turno, acciones rápidas,
+    tareas del turno (con pestaña de recargas), notas y atajos.
+    La interactividad está en public/js/app.js.
+--}}
 @extends('layouts.main')
 
 @section('title', 'Inicio')

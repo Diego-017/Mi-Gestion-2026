@@ -1,3 +1,7 @@
+{{-- Biblioteca de iconos SVG del POS (trazo, sin dependencias).
+     Uso: <svg class="icon"><use href="#i-nombre"></use></svg>
+     Incluye iconos de inicio, mensajes, drawer y Caja Chica (i-ojo,
+     i-informacion, i-candado, i-copiar, i-impresora, etc.). --}}
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>

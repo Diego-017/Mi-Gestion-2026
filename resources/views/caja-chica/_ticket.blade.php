@@ -1,4 +1,11 @@
-{{-- Vista previa e impresión del ticket de un movimiento (compartido por Caja Chica y el detalle) --}}
+{{--
+    Vista previa e impresión del ticket de un movimiento.
+    Se incluye desde Caja Chica (index) y desde el detalle (detalle).
+
+    - #cc-modal-ticket   : modal con la vista previa (#cc-ticket-preview)
+    - #cc-print-root     : copia oculta que se muestra al imprimir
+    - [data-cc-ticket-*] : ganchos que maneja public/js/caja-chica-ticket.js
+--}}
 <div class="modal-backdrop cc-ticket-backdrop" id="cc-modal-ticket" hidden>
     <div class="modal cc-ticket-modal" role="dialog" aria-modal="true" aria-labelledby="cc-ticket-titulo">
         <div class="modal-head">

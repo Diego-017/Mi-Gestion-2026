@@ -1,10 +1,20 @@
+{{--
+    Caja Chica · listado de movimientos (/caja-chica)
+    Controlador: CajaChicaController@index (datos demo)
+    JS: public/js/caja-chica.js + public/js/caja-chica-ticket.js
+
+    Bloques: cabecera azul (PIN, estado, efectivo esperado), KPIs, 9 acciones
+    rápidas, filtros y pestañas, tabla "Mis Movimientos" con menú Acciones
+    (Ver detalles, Vista Rápida, Imprimir Ticket, Aprobar, Copiar código),
+    modal de Ingreso/Egreso y modal de Vista Rápida.
+--}}
 @extends('layouts.main')
 
 @section('title', 'Caja Chica')
 
 @section('content')
     <div class="cc-page">
-        {{-- Cabecera de la caja --}}
+        {{-- Cabecera de la caja: título, PIN copiable, estado y efectivo esperado --}}
         <section class="cc-hero" aria-label="Resumen de Caja Chica">
             <div class="cc-hero-main">
                 <div class="cc-hero-top">

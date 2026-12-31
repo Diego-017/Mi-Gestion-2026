@@ -1,3 +1,20 @@
+{{--
+    Layout principal del POS · Mi Gestión 2026
+
+    Secciones que deben definir las vistas hijas:
+      - title   : título de la pestaña
+      - content : contenido de la página
+      - modals  : modales propios de la vista (se inyectan antes de los scripts)
+      - scripts : JS específico de la vista (se carga al final del body)
+
+    Este layout arma la topbar (notificaciones, mensajes, activos, perfil),
+    el drawer con acordeones y los paneles/modales compartidos:
+      #panel-notificaciones, #modal-masivo, #msg-fullscreen, #chat-ventana.
+
+    $usuario, $sucursal, $notificaciones, $mensajes, $usuariosActivos y
+    $usuariosMasivo llegan desde los controladores (InicioController /
+    CajaChicaController::datosBase) con valores por defecto si faltan.
+--}}
 @php
     $u = $usuario ?? ['nombre' => 'Administrador', 'inicial' => 'A', 'rol' => 'Administrador', 'estado' => 'En línea'];
     $suc = $sucursal ?? 'Casa Matriz · Sucursal Central';
@@ -26,8 +43,10 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
 </head>
 <body>
+{{-- Iconos SVG (símbolos <symbol id="i-...">) reutilizados en toda la app --}}
 @include('partials.icons')
 
+{{-- Barra superior: menú, búsqueda, reloj, notificaciones, mensajes, activos y perfil --}}
 <header class="topbar">
     <div class="topbar-left">
         <button type="button" class="icon-btn" id="btn-menu" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false">
@@ -203,6 +222,8 @@
     </div>
 </header>
 
+{{-- Menú lateral (drawer): "Operación diaria" + "Módulos del sistema" con
+     grupos desplegables (data-grupo, acordeón en app.js) y "Sistema". --}}
 <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menú principal" aria-hidden="true">
     <div class="drawer-head">

@@ -1,3 +1,14 @@
+{{--
+    Caja Chica · "Ver detalles" de una transacción (/caja-chica/movimiento/{id})
+
+    La vista solo aporta la estructura; los valores se llenan en el cliente
+    (public/js/caja-chica-detalle.js) a partir del JSON #datos-caja:
+      - movimientoId : id recibido por URL (puede no existir → #cd-noencontrado)
+      - movimientos  : movimientos demo como semilla
+      - caja/usuario : datos compartidos del POS
+      - baseDetalle  : URL base para construir enlaces de detalle
+    El ticket se comparte con Caja Chica mediante el partial _ticket.
+--}}
 @extends('layouts.main')
 
 @section('title', 'Transacción #' . $movimientoId)
@@ -34,6 +45,7 @@
             </div>
         </div>
 
+        {{-- Estado alternativo: el id de la URL no corresponde a ningún movimiento --}}
         <div class="cc-panel cd-empty" id="cd-noencontrado" hidden>
             <span class="cd-empty-ic" aria-hidden="true"><svg class="icon"><use href="#i-alerta"></use></svg></span>
             <h2>Movimiento no encontrado</h2>
@@ -145,10 +157,12 @@
 @endsection
 
 @section('modals')
+    {{-- Modal de ticket + contenedor #cc-print-root para @media print --}}
     @include('caja-chica._ticket')
 @endsection
 
 @section('scripts')
+    {{-- JSON con datos iniciales (se usa json_encode con flags HEX para evitar romper el HTML) --}}
     <script type="application/json" id="datos-caja">{!! json_encode([
         'movimientoId' => (string) $movimientoId,
         'movimientos' => $movimientos,
